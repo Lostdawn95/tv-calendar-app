@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tv-calendar"
+version = "1.0.0"
+description = "A calendar for the TV shows, movies, anime and games you follow. Runs on your own PC."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "dash>=3.0",
+    "dash-bootstrap-components>=2.0",
+    "pandas>=2.0",
+    "openpyxl>=3.1",
+    "requests>=2.31",
+    "urllib3>=2.0",
+    "beautifulsoup4>=4.12",
+    "pyyaml>=6.0",
+    "cryptography>=41",
+]
+
+[project.optional-dependencies]
+exe = ["pyinstaller>=6.0"]     # pip install -e ".[exe]"  then  python tools/build_exe.py
+test = ["pytest>=8.0,<9"]         # pip install -e ".[test]" then  python -m pytest
+
+[tool.setuptools.packages.find]
+include = ["tv_calendar*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

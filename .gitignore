@@ -1,0 +1,20 @@
+# Private: your keys, your list and your logins
+.env
+.env.*
+!.env.example
+data/
+.google/
+*.bak
+*.bak[0-9]*
+*.sqlite
+*.log
+
+# Made by Python and the .exe build
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+build/
+dist/
+*.lnk

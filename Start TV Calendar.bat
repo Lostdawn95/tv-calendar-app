@@ -1,0 +1,14 @@
+@echo off
+title TV Calendar
+cd /d "%~dp0"
+if exist ".venv\ready.txt" if exist ".env" goto run
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0setup.ps1"
+if errorlevel 1 (
+  pause
+  exit /b 1
+)
+
+:run
+set OPEN_BROWSER=1
+".venv\Scripts\python.exe" run.py
+if errorlevel 1 pause
